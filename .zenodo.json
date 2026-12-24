@@ -1,0 +1,19 @@
+{
+  "title": "Partial-Data 3D Calderon Uniqueness for Unbounded L^{3/2} Potentials and Centre-Inside Spherical Isakov (Lean 4.36.0)",
+  "upload_type": "software",
+  "description": "Standalone Lean 4.36.0 + Mathlib formalization of flat-face and spherical-cap partial-data 3D Calderon uniqueness for unbounded L^{3/2} potentials with singular witness, plus Isakov's one-sphere weak H^1 DtN uniqueness with the centre allowed inside Omega.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "partial data Calderon problem",
+    "L^{3/2} potentials",
+    "Kelvin transform",
+    "Isakov"
+  ]
+}

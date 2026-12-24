@@ -1,0 +1,12 @@
+/-
+Copyright 2026 Skyler Niedzielski.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+-/
+module
+
+public import Palomar.Solution
+
+#print axioms PartialDataL32SphericalCalderon3DChallenge.flat_face_partial_data_calderon_L32_3D
+#print axioms PartialDataL32SphericalCalderon3DChallenge.spherical_cap_partial_data_calderon_L32_3D
+#print axioms PartialDataL32SphericalCalderon3DChallenge.spherical_cap_L32_unbounded_witness_3D
+#print axioms PartialDataL32SphericalCalderon3DChallenge.spherical_isakov_centre_inside_calderon_3D_H1

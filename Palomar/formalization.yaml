@@ -1,0 +1,89 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Partial-Data 3D Calderon Uniqueness for Unbounded L^{3/2} Potentials and Centre-Inside Spherical Isakov
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting: (1) flat-face partial-data 3D Calderon uniqueness for unbounded potentials q in L^{3/2}(R^3) from half-space very-weak Cauchy data (with the plane {x_0 = -L/2} unmeasured); (2) spherical-cap partial-data 3D Calderon uniqueness for unbounded q in L^{3/2}(Omega) on measurable Omega subset B(c, rho) with sphere c rho not contained in closure Omega (allowing the centre c inside Omega) from partial very-weak Cauchy data, together with an explicit singular witness q(x) = ||x||^{-1/2} in L^{3/2} \ L^infty centered at 0 in Omega; and (3) the full Isakov (2007) one-sphere partial-data weak H^1 Dirichlet-to-Neumann uniqueness theorem with the sphere centre allowed inside Omega via orthogonal Kelvin inversion.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.AP
+  - math.FA
+  msc2020:
+  - 35R30
+  - 35J10
+  - 35Q40
+sources:
+- title: On uniqueness in the inverse conductivity problem with local data
+  authors:
+  - Victor Isakov
+  type: paper
+  location: Inverse Problems and Imaging 1 (2007), 95-105; doi:10.3934/ipi.2007.1.95
+  relationship: extends
+  author_endorsement: n/a
+  note: Formalizes Isakov's one-sphere partial-data weak H^1 DtN uniqueness allowing the sphere centre inside Omega, and extends both the flat-face and spherical-cap reflection uniqueness theorems to unbounded L^{3/2} potentials using very-weak L^6 Cauchy data and Kelvin L^{3/2}/L^6 isometries.
+- title: Unique Continuation and Absence of Positive Eigenvalues for Schrodinger Operators
+  authors:
+  - David Jerison
+  - Carlos E. Kenig
+  type: paper
+  location: Annals of Mathematics 121 (1985), 463-494; doi:10.2307/1971205
+  relationship: adapts
+  author_endorsement: n/a
+  note: Uses the Jerison-Kenig L^{3/2} Faddeev resolvent and CGO construction to treat unbounded L^{3/2} potentials with odd reflection and Kelvin transport.
+completeness:
+  scope: complete
+  note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Formalized odd reflection for L^{3/2} half-space very-weak solutions, Kelvin L^{3/2}/L^6 transport for spherical caps, explicit ||x||^{-1/2} singular witness, and orthogonal Kelvin H^1 DtN transport removing c not in closure Omega.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. The L^{3/2} theorems use very-weak L^6 Cauchy data; the bounded-potential theorem uses weak H^1(Omega) Dirichlet-to-Neumann pairings.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry and strictly standard axioms.
+alignment:
+  namespace: PartialDataL32SphericalCalderon3DChallenge
+  statements:
+  - source: Flat-face partial-data 3D Calderon uniqueness for unbounded L^{3/2} potentials
+    lean: PartialDataL32SphericalCalderon3DChallenge.flat_face_partial_data_calderon_L32_3D
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to FlatFaceLpCalderon3D.flatFace_calderon_uniqueness_L32_of_eq.
+  - source: Spherical-cap partial-data 3D Calderon uniqueness for unbounded L^{3/2} potentials (centre allowed in Omega)
+    lean: PartialDataL32SphericalCalderon3DChallenge.spherical_cap_partial_data_calderon_L32_3D
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to SphericalIsakovLpCalderon3D.spherical_calderon_uniqueness_L32_of_cauchyData_eq.
+  - source: Singular L^{3/2} \ L^infty spherical-cap witness separating data from zero
+    lean: PartialDataL32SphericalCalderon3DChallenge.spherical_cap_L32_unbounded_witness_3D
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to SphericalIsakovLpWitness3D.spherical_witness_hyps and spherical_witness_separates.
+  - source: One-sphere partial-data weak H^1 DtN uniqueness with centre allowed inside Omega (Isakov 2007)
+    lean: PartialDataL32SphericalCalderon3DChallenge.spherical_isakov_centre_inside_calderon_3D_H1
+    module: Palomar.Solution
+    status: proved
+    note: Bridges to SphericalIsakovCentreInside3D.spherical_isakov_partial_data_uniqueness_full.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0); includes upstream Apache-2.0 helper modules from facebookresearch/atlas-lean (see NOTICE and LICENSE.atlas).
+related_formalizations: []

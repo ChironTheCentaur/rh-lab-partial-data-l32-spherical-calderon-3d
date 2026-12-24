@@ -1,0 +1,42 @@
+{
+  "challenge_module": "Palomar.Challenge",
+  "solution_module": "Palomar.Solution",
+  "theorem_names": [
+    "PartialDataL32SphericalCalderon3DChallenge.flat_face_partial_data_calderon_L32_3D",
+    "PartialDataL32SphericalCalderon3DChallenge.spherical_cap_partial_data_calderon_L32_3D",
+    "PartialDataL32SphericalCalderon3DChallenge.spherical_cap_L32_unbounded_witness_3D",
+    "PartialDataL32SphericalCalderon3DChallenge.spherical_isakov_centre_inside_calderon_3D_H1"
+  ],
+  "definition_names": [
+    "PartialDataL32SphericalCalderon3DChallenge.Rd",
+    "PartialDataL32SphericalCalderon3DChallenge.R3",
+    "PartialDataL32SphericalCalderon3DChallenge.e3",
+    "PartialDataL32SphericalCalderon3DChallenge.L32",
+    "PartialDataL32SphericalCalderon3DChallenge.halfSpace",
+    "PartialDataL32SphericalCalderon3DChallenge.faceRefl",
+    "PartialDataL32SphericalCalderon3DChallenge.IsTest",
+    "PartialDataL32SphericalCalderon3DChallenge.IsOddTest",
+    "PartialDataL32SphericalCalderon3DChallenge.IsHalfSol",
+    "PartialDataL32SphericalCalderon3DChallenge.halfCauchyData",
+    "PartialDataL32SphericalCalderon3DChallenge.IsSphTest",
+    "PartialDataL32SphericalCalderon3DChallenge.IsDomSol",
+    "PartialDataL32SphericalCalderon3DChallenge.domCauchyData",
+    "PartialDataL32SphericalCalderon3DChallenge.capDomain",
+    "PartialDataL32SphericalCalderon3DChallenge.qSing",
+    "PartialDataL32SphericalCalderon3DChallenge.gradVec",
+    "PartialDataL32SphericalCalderon3DChallenge.jet4",
+    "PartialDataL32SphericalCalderon3DChallenge.\u03bcDom",
+    "PartialDataL32SphericalCalderon3DChallenge.H1DomAmbient",
+    "PartialDataL32SphericalCalderon3DChallenge.H1DomSet",
+    "PartialDataL32SphericalCalderon3DChallenge.H10DomSet",
+    "PartialDataL32SphericalCalderon3DChallenge.H10DomOffSet",
+    "PartialDataL32SphericalCalderon3DChallenge.schrodBilinDom",
+    "PartialDataL32SphericalCalderon3DChallenge.IsSchrodWellPosedDom"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

@@ -1,0 +1,25 @@
+name = "PartialDataL32SphericalCalderon3D"
+version = "0.1.0"
+defaultTargets = ["PartialDataL32SphericalCalderon3D", "Palomar.Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "MathlibExt"
+
+[[lean_lib]]
+name = "PartialDataL32SphericalCalderon3D"
+
+[[lean_lib]]
+name = "Palomar"
+
+[[lean_lib]]
+name = "AxiomAudit"
