@@ -25,15 +25,35 @@ sources:
   relationship: extends
   author_endorsement: n/a
   note: Formalizes Isakov's one-sphere partial-data weak H^1 DtN uniqueness allowing the sphere centre inside Omega, and extends both the flat-face and spherical-cap reflection uniqueness theorems to unbounded L^{3/2} potentials using very-weak L^6 Cauchy data and Kelvin L^{3/2}/L^6 isometries.
+- title: Determining an unbounded potential from Cauchy data in admissible geometries
+  authors:
+  - David Dos Santos Ferreira
+  - Carlos E. Kenig
+  - Mikko Salo
+  type: paper
+  location: Communications in Partial Differential Equations 38 (2013), no. 1, 50-68; doi:10.1080/03605302.2012.736911
+  relationship: adapts
+  author_endorsement: n/a
+  note: Records Lavine and Nachman's removal of Chanillo's (1990) smallness condition for Euclidean L^{n/2} potentials and develops Cauchy-data uniqueness for unbounded L^{n/2} potentials; we combine this unconditional L^{3/2} framework with odd reflection and Kelvin inversion for partial data.
+- title: Uniform Sobolev inequalities and unique continuation for second order constant coefficient differential operators
+  authors:
+  - Carlos E. Kenig
+  - Alberto Ruiz
+  - Christopher D. Sogge
+  type: paper
+  location: Duke Mathematical Journal 55 (1987), no. 2, 329-347; doi:10.1215/S0012-7094-87-05518-9
+  relationship: adapts
+  author_endorsement: n/a
+  note: Analytic source for the uniform L^{6/5} to L^6 Faddeev resolvent estimates underlying our unbounded L^{3/2} CGO construction.
 - title: Unique Continuation and Absence of Positive Eigenvalues for Schrodinger Operators
   authors:
   - David Jerison
   - Carlos E. Kenig
   type: paper
-  location: Annals of Mathematics 121 (1985), 463-494; doi:10.2307/1971205
+  location: Annals of Mathematics 121 (1985), 463-488; doi:10.2307/1971205
   relationship: adapts
   author_endorsement: n/a
-  note: Uses the Jerison-Kenig L^{3/2} Faddeev resolvent and CGO construction to treat unbounded L^{3/2} potentials with odd reflection and Kelvin transport.
+  note: Analytic source for the scale-invariant L^p Carleman / resolvent framework supporting our L^{3/2} CGO construction with odd reflection and Kelvin transport.
 completeness:
   scope: complete
   note: All 4 comparator theorems in Palomar/Solution.lean compile with zero sorry, zero native_decide, and strictly standard Lean axioms (propext, Classical.choice, Quot.sound).

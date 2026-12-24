@@ -17,7 +17,7 @@ set_option autoImplicit false
 noncomputable section
 namespace PartialDataL32SphericalCalderon3DChallenge
 open MeasureTheory Metric Set
-open scoped BigOperators RealInnerProductSpace
+open scoped BigOperators RealInnerProductSpace InnerProductSpace
 
 abbrev Rd (d : ℕ) := EuclideanSpace ℝ (Fin d)
 abbrev R3 := EuclideanSpace ℝ (Fin 3)
