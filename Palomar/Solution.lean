@@ -123,11 +123,18 @@ theorem spherical_cap_partial_data_calderon_L32_3D {c : R3} {ρ : ℝ} {Ω : Set
   MathlibExt.Analysis.Scattering.SphericalIsakovLpCalderon3D.spherical_calderon_uniqueness_L32_of_cauchyData_eq
     hΩ hΩB hS hq₁ hq₂ h
 
+private lemma capDomain_eq :
+    capDomain = MathlibExt.Analysis.Scattering.SphericalIsakovLpWitness3D.capDomain := rfl
+
+private lemma qSing_eq :
+    qSing = MathlibExt.Analysis.Scattering.FlatFaceLpWitness3D.qSing := rfl
+
 theorem spherical_cap_L32_unbounded_witness_3D :
     MeasurableSet capDomain ∧ capDomain ⊆ ball 0 1 ∧ ¬ sphere (0 : R3) 1 ⊆ closure capDomain ∧
       (0 : R3) ∈ capDomain ∧ MemLp qSing (3 / 2) (volume.restrict capDomain) ∧
       ¬ MemLp qSing ⊤ (volume.restrict capDomain) ∧
       domCauchyData 0 1 capDomain qSing ≠ domCauchyData 0 1 capDomain 0 := by
+  rw [capDomain_eq, qSing_eq]
   obtain ⟨h1, h2, h3, h4, h5, h6, _⟩ :=
     MathlibExt.Analysis.Scattering.SphericalIsakovLpWitness3D.spherical_witness_hyps
   refine ⟨h1, h2, h3, h4, h5, h6, fun heq => ?_⟩
