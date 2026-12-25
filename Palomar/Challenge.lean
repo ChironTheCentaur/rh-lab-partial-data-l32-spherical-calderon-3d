@@ -84,9 +84,11 @@ def IsSchrodWellPosedDom (Ω : Set R3) (q : R3 → ℝ) : Prop :=
     ∀ V ∈ H10DomSet Ω, schrodBilinDom Ω q W V = ⟪F, V⟫
 
 /-- **Flat-Face Partial-Data 3D Calderón Uniqueness for Unbounded `L^{3/2}` Potentials:**
-for `q₁, q₂ ∈ L^{3/2}(ℝ³)` vanishing a.e. outside `closedBall 0 R ∩ {x | -L/2 < ⟪x, e₀⟫}`, equal
-half-space very-weak Cauchy data on the accessible side (with the plane `{⟪x, e₀⟫ = -L/2}`
-completely unmeasured) imply `q₁ = q₂`, with no boundedness or smallness assumptions on `q₁, q₂`. -/
+for `q₁, q₂ ∈ L^{3/2}(ℝ³)` vanishing a.e. outside `closedBall 0 R ∩ halfSpace L`
+(`halfSpace L = {x | -L/2 < ⟪x, e3 0⟫_ℝ}`), `halfCauchyData L R q` records the exterior values on
+`halfSpace L \ closedBall 0 R` of locally `L⁶` very-weak solutions (`IsHalfSol L q u`, tested
+against odd `C_c^∞` functions across `{⟪x, e3 0⟫_ℝ = -L/2}`). Equal `halfCauchyData L R` imply
+`q₁ = q₂`, with no boundedness or smallness assumptions on `q₁, q₂`. -/
 theorem flat_face_partial_data_calderon_L32_3D {R L : ℝ} (q₁ q₂ : L32)
     (hq₁ : ∀ᵐ x ∂volume, x ∉ closedBall (0 : R3) R ∩ halfSpace L → q₁ x = 0)
     (hq₂ : ∀ᵐ x ∂volume, x ∉ closedBall (0 : R3) R ∩ halfSpace L → q₂ x = 0)
@@ -94,10 +96,13 @@ theorem flat_face_partial_data_calderon_L32_3D {R L : ℝ} (q₁ q₂ : L32)
   sorry
 
 /-- **Spherical-Cap Partial-Data 3D Calderón Uniqueness for Unbounded `L^{3/2}` Potentials
-(Centre Allowed Inside `Ω`):**
-for any measurable `Ω ⊆ ball c ρ` with `¬ sphere c ρ ⊆ closure Ω` (allowing `c ∈ Ω`) and unbounded
-potentials `q₁, q₂ ∈ L^{3/2}(Ω)`, equal partial very-weak Cauchy data on `∂Ω \ sphere c ρ` (tested
-against smooth compactly supported functions vanishing on `sphere c ρ`) imply `q₁ =ᵐ q₂` on `Ω`. -/
+(Measurable-Set Very-Weak Formulation, Centre Allowed Inside `Ω`):**
+for any measurable set `Ω ⊆ ball c ρ` (with no openness assumption and no requirement that
+`closure Ω` meet `sphere c ρ`, allowing `c ∈ Ω`) such that `¬ sphere c ρ ⊆ closure Ω`, and
+unbounded potentials `q₁, q₂ ∈ L^{3/2}(Ω)`, `domCauchyData c ρ Ω q` is the set of linear
+functionals `φ ↦ ∫_Ω u (-Δφ + qφ)` on `IsSphTest c ρ φ` (`C_c^∞` vanishing on `sphere c ρ`)
+induced by `L⁶(Ω)` very-weak solutions `IsDomSol c ρ Ω q u`. Equal functional sets
+`domCauchyData c ρ Ω q₁ = domCauchyData c ρ Ω q₂` imply `q₁ =ᵐ q₂` on `Ω`. -/
 theorem spherical_cap_partial_data_calderon_L32_3D {c : R3} {ρ : ℝ} {Ω : Set R3}
     (hΩ : MeasurableSet Ω) (hΩB : Ω ⊆ ball c ρ) (hS : ¬ sphere c ρ ⊆ closure Ω)
     {q₁ q₂ : R3 → ℂ} (hq₁ : MemLp q₁ (3 / 2) (volume.restrict Ω))
@@ -117,12 +122,18 @@ theorem spherical_cap_L32_unbounded_witness_3D :
       domCauchyData 0 1 capDomain qSing ≠ domCauchyData 0 1 capDomain 0 := by
   sorry
 
-/-- **One-Sphere Partial-Data 3D Calderón Uniqueness (`H¹` DtN) With the Centre Allowed Inside `Ω`
-(Isakov 2007 Full Case):**
-for any bounded measurable `Ω ⊆ ball c ρ` (`ρ > 0`) and exterior spherical point `p ∈ sphere c ρ`
-with `p ∉ closure Ω` (WITHOUT requiring `c ∉ closure Ω`), bounded measurable potentials `q₁, q₂`
-with well-posed weak `H¹(Ω)` Schrödinger forms and equal weak DtN pairings on traces vanishing on
-`sphere c ρ` satisfy `q₁ =ᵐ q₂` on `Ω`. -/
+/-- **One-Sphere Partial-Data 3D Calderón Uniqueness (`H¹` Jet Formulation) With the Centre
+Allowed Inside `Ω` (Isakov 2007 Full Case):**
+for any bounded measurable set `Ω ⊆ ball c ρ` (`ρ > 0`, with NO openness assumption on `Ω` and NO
+requirement that `closure Ω` meet `sphere c ρ`) and exterior point `p ∈ sphere c ρ \ closure Ω`
+(WITHOUT requiring `c ∉ closure Ω`), and bounded measurable potentials `q₁, q₂` with `|qᵢ| ≤ M` on
+`Ω` and well-posed Schrödinger forms `IsSchrodWellPosedDom Ω qᵢ`, the partial-data hypothesis is
+formulated directly in `L²(Ω; ℝ⁴)` jet spaces rather than via a boundary trace operator: both data
+arguments `G, H` lie in `H10DomOffSet Ω (sphere c ρ)` (the closed span of jets of `C²` functions
+whose topological support is disjoint from `sphere c ρ`), solutions satisfy `Uᵢ ∈ H1DomSet Ω`,
+`Uᵢ - G ∈ H10DomSet Ω`, and `schrodBilinDom Ω qᵢ Uᵢ E = 0` for all `E ∈ H10DomSet Ω` (note that if
+`Ω` has empty interior, `H10DomSet Ω` reduces to `{0}` and `Uᵢ = G`). Equal pairings
+`schrodBilinDom Ω q₁ U₁ H = schrodBilinDom Ω q₂ U₂ H` imply `q₁ =ᵐ q₂` on `Ω`. -/
 theorem spherical_isakov_centre_inside_calderon_3D_H1 {Ω : Set R3} (hΩ : MeasurableSet Ω)
     (hb : Bornology.IsBounded Ω) {c p : R3} {ρ : ℝ} (hρ : 0 < ρ)
     (hΩc : Ω ⊆ ball c ρ) (hpS : p ∈ sphere c ρ) (hpΩ : p ∉ closure Ω)

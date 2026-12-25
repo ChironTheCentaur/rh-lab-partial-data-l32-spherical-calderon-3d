@@ -2,7 +2,7 @@
 version: v0.4
 project:
   name: Partial-Data 3D Calderon Uniqueness for Unbounded L^{3/2} Potentials and Centre-Inside Spherical Isakov
-  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting: (1) flat-face partial-data 3D Calderon uniqueness for unbounded potentials q in L^{3/2}(R^3) from half-space very-weak Cauchy data (with the plane {x_0 = -L/2} unmeasured); (2) spherical-cap partial-data 3D Calderon uniqueness for unbounded q in L^{3/2}(Omega) on measurable Omega subset B(c, rho) with sphere c rho not contained in closure Omega (allowing the centre c inside Omega) from partial very-weak Cauchy data, together with an explicit singular witness q(x) = ||x||^{-1/2} in L^{3/2} \ L^infty centered at 0 in Omega; and (3) the full Isakov (2007) one-sphere partial-data weak H^1 Dirichlet-to-Neumann uniqueness theorem with the sphere centre allowed inside Omega via orthogonal Kelvin inversion.'
+  description: 'Standalone Lean 4 (v4.36.0) + Mathlib formalization uniting: (1) flat-face partial-data 3D Calderon uniqueness for unbounded potentials q in L^{3/2}(R^3) from exterior half-space values of locally L^6 very-weak solutions (with odd C_c^infty tests across {x_0 = -L/2}); (2) spherical-cap partial-data 3D Calderon uniqueness for unbounded q in L^{3/2}(Omega) on any measurable Omega subset ball c rho with sphere c rho not contained in closure Omega (no openness assumption, allowing c in Omega) from L^6 very-weak functional sets domCauchyData, together with an explicit singular witness q(x) = ||x||^{-1/2} in L^{3/2} \ L^infty centered at 0 in Omega; and (3) Isakov (2007) one-sphere partial-data uniqueness for bounded measurable potentials on bounded measurable Omega subset ball c rho with p in sphere c rho \ closure Omega (allowing c in closure Omega), stated directly in L^2(Omega; R^4) jet spaces H10DomOffSet Omega (sphere c rho) and H10DomSet Omega rather than via a boundary trace operator.'
   authors:
   - Skyler Niedzielski
   license: Apache-2.0
@@ -22,9 +22,9 @@ sources:
   - Victor Isakov
   type: paper
   location: Inverse Problems and Imaging 1 (2007), 95-105; doi:10.3934/ipi.2007.1.95
-  relationship: extends
+  relationship: adapts
   author_endorsement: n/a
-  note: Formalizes Isakov's one-sphere partial-data weak H^1 DtN uniqueness allowing the sphere centre inside Omega, and extends both the flat-face and spherical-cap reflection uniqueness theorems to unbounded L^{3/2} potentials using very-weak L^6 Cauchy data and Kelvin L^{3/2}/L^6 isometries.
+  note: 'Adapts Isakov''s flat-face and one-sphere reflection uniqueness arguments: (a) for spherical_isakov_centre_inside_calderon_3D_H1, we remove c not in closure Omega via orthogonal Kelvin inversion and formulate partial-data uniqueness for bounded measurable potentials on any bounded measurable Omega subset ball c rho (no openness assumption, no requirement that closure Omega meet sphere c rho) directly in L^2(Omega; R^4) jet spaces H10DomOffSet Omega (sphere c rho) and H10DomSet Omega (noting H10DomSet Omega = {0} if Omega has empty interior); (b) for flat_face_partial_data_calderon_L32_3D and spherical_cap_partial_data_calderon_L32_3D, we adapt the odd-reflection and Kelvin-inversion strategy to unbounded L^{3/2} potentials using L^6 very-weak Cauchy data functionals.'
 - title: Determining an unbounded potential from Cauchy data in admissible geometries
   authors:
   - David Dos Santos Ferreira
@@ -76,7 +76,7 @@ automation:
   spend_usd: subscription-based
   notes: Directed and maintained by Skyler Niedzielski using AI coding agents.
 fidelity:
-  divergences: None between Palomar.Challenge and Palomar.Solution. The L^{3/2} theorems use very-weak L^6 Cauchy data; the bounded-potential theorem uses weak H^1(Omega) Dirichlet-to-Neumann pairings.
+  divergences: 'None between Palomar.Challenge and Palomar.Solution. Relative to smooth-domain boundary-trace formulations: (1) the L^{3/2} theorems use exterior half-space values (halfCauchyData) and L^6 very-weak functional sets (domCauchyData) on measurable Omega without requiring openness or closure Omega to meet sphere c rho; (2) spherical_isakov_centre_inside_calderon_3D_H1 is stated for any bounded measurable Omega subset ball c rho directly in L^2(Omega; R^4) jet spaces H10DomOffSet Omega (sphere c rho) and H10DomSet Omega (which collapses to {0} when Omega has empty interior) without a boundary trace operator.'
 review:
   status: self-assessed
   reviewers:
